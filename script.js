@@ -51,3 +51,14 @@ contactForm.addEventListener('submit',e=>{
 
 const sections=[...document.querySelectorAll('main section[id]')];const navLinks=[...document.querySelectorAll('.nav a')];
 const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const activeHref=visible.target.id==='about'?'#top':`#${visible.target.id}`;navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')===activeHref))},{threshold:[.25,.5,.75]});sections.forEach(section=>observer.observe(section));
+
+const clientTrack=document.getElementById('clientTrack');
+if(clientTrack){
+  const buttons=[...document.querySelectorAll('[data-client-scroll]')];
+  const update=()=>{const max=clientTrack.scrollWidth-clientTrack.clientWidth;buttons.forEach(b=>{b.disabled=b.dataset.clientScroll==='-1'?clientTrack.scrollLeft<=4:clientTrack.scrollLeft>=max-4})};
+  const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  buttons.forEach(b=>b.addEventListener('click',()=>clientTrack.scrollBy({left:Number(b.dataset.clientScroll)*clientTrack.clientWidth*.8,behavior})));
+  clientTrack.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+}

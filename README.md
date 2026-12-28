@@ -22,6 +22,10 @@ Domain: `jagolabs.tech` · Contact: `info@jagolabs.tech`
 - `assets/jago-logo.png`, `assets/jago-logo_white.png`, `assets/jago-symbol.png` — JAGO Labs brand
 - `assets/curumim-icon.png` — real Curumim app icon
 - `assets/beeaware-symbol.svg` / `assets/beeaware-symbol.png` — real BeeAware symbol
+- `assets/curumim-kids-app-shot.jpg`, `assets/globiloo-app-shot.jpg` — screens captured from the apps with demo data
+- `assets/globiloo-roblox-pt.jpg` / `-en.jpg` — Globiloo's Roblox artwork, swapped by language via `i18n.js`
+- `assets/client-*.jpg` — client-work carousel. Real screens with demo data and the client's name and logo removed; keep it
+  that way, and don't link them (the projects aren't public)
 - `assets/globiloo-icon.png` — Globiloo's app icon (192 px), shown on its privacy page
 - `jagolabs-sobre.md`, `jagolabs-sobre-v2.md`, `jagolabs-o-que-vem-a-seguir.md`, `jagolabs-10-porcento-amazonia.md` — source
   copy for the About/roadmap/impact pages. **Not meant to be deployed** — keep these out of the folder you upload to
@@ -34,7 +38,7 @@ Domain: `jagolabs.tech` · Contact: `info@jagolabs.tech`
 - Choosing a language updates the page text, `<html lang>`, the document title/meta description,
   persists to `localStorage`, and reflects in the URL as `?lang=xx` so links stay shareable.
 - To add or edit copy, add a `data-i18n="key"` attribute to the HTML and add the matching key to
-  all three dictionaries in `i18n.js`. `i18n.js` renders values as HTML (not plain text), so
+  all three dictionaries in `i18n.js` (`data-i18n-label` does the same for `aria-label`). `i18n.js` renders values as HTML (not plain text), so
   `<strong>`/`<br>`/`<ul>` inside a dictionary string work — but never feed it user input.
 
 ## Contact form
@@ -57,7 +61,7 @@ Then visit `http://localhost:8080`.
    Workspace, Zoho Mail, etc.) before relying on the contact modal.
 3. **Don't deploy the two `.md` source files** or this `README.md` to the public web root —
    upload only the HTML/CSS/JS/assets/robots/sitemap files.
-4. Replace the CSS phone mockups on the homepage with real Curumim/BeeAware screenshots when ready.
+4. Update the status tags on the product cards (`*.status` in `i18n.js`) as each one launches.
 5. Consider a privacy policy page — not strictly required today since the site has no analytics
    and the contact form only opens the visitor's own email client (nothing is stored server-side),
    but expected by many visitors regardless.
