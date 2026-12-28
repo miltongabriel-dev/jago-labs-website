@@ -26,7 +26,7 @@ Domain: `jagolabs.tech` · Contact: `info@jagolabs.tech`
 - `assets/globiloo-roblox-pt.jpg` / `-en.jpg` — Globiloo's Roblox artwork, swapped by language via `i18n.js`
 - `assets/client-*.jpg` — client-work carousel. Real screens with demo data and the client's name and logo removed; keep it
   that way, and don't link them (the projects aren't public)
-- `assets/client-finance.jpg` — the exception in that carousel: a redrawn screen with an invented company and figures,
+- `assets/client-finance-pt.jpg` / `-en.jpg` (swapped by language via `i18n.js`) — the exception in that carousel: a redrawn screen with an invented company and figures,
   not a capture. Never replace it with a capture of the original
 - `assets/globiloo-icon.png` — Globiloo's app icon (192 px), shown on its privacy page
 - `jagolabs-sobre.md`, `jagolabs-sobre-v2.md`, `jagolabs-o-que-vem-a-seguir.md`, `jagolabs-10-porcento-amazonia.md` — source
