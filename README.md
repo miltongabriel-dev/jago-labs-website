@@ -29,7 +29,7 @@ Generated: the `.html` pages, `i18n-site.js`, `sitemap.xml`.
 - Never present a planned feature as available. Change a product's stage in `PORTFOLIO` (`tools/content.mjs`); JAGO360 moves an item
   from `ROADMAP` to `MODULES` only when it is built, and JAGOAxis from `AXIS_PLANNED` to `AXIS_BUILT`.
 - Client screens (`assets/client-*.jpg`) use demo data with the client's name and logo removed. Don't name or link clients.
-- `assets/jagoaxis-dashboard*.webp` is a concept image with fictional data: always show it with its caption. Original in `brand/jagoaxis/`.
+- `assets/jagoaxis-dashboard-*.webp` is an illustrative image with fictional data: always show it with its caption. Brand files and the script that draws it are in `tools/branding/jagoaxis/`.
 - When the portal opens, point the Client Portal button in `tools/build.mjs` to it. Until then there is no login form.
 
 ## Language switching
@@ -46,4 +46,4 @@ python3 -m http.server 8080
 Then visit `http://localhost:8080`.
 
 ## Hosting
-Vercel publishes `main` to jagolabs.tech; other branches get a preview. `.vercelignore` keeps `tools/`, `brand/` and `*.md` off the public site.
+Vercel publishes `main` to jagolabs.tech; other branches get a preview. `.vercelignore` keeps `tools/` and `*.md` off the public site.
