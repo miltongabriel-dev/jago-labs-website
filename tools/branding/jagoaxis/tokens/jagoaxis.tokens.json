@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "product": "JAGOAxis",
+    "version": "1.1",
+    "brand": "Human Flow by JAGO Labs",
+    "usage": "Product-scoped tokens only. Brand palette is approved; derived UI tokens are implementation recommendations subject to visual and accessibility validation."
+  },
+  "brand": {
+    "midnight": "#041433",
+    "flowBlue": "#0652C2",
+    "signalAzure": "#017BE4",
+    "lifeTeal": "#06BAB8",
+    "humanOrange": "#FD7419",
+    "humanGold": "#FBAD26"
+  },
+  "ui": {
+    "background": "#041433",
+    "surface": "#091D39",
+    "surfaceElevated": "#102947",
+    "border": "#294664",
+    "textPrimary": "#F5F8FC",
+    "textSecondary": "#BDCDE0",
+    "textMuted": "#9CB1CA",
+    "link": "#66C4F8",
+    "focus": "#FBAD26",
+    "positive": "#4ADE80",
+    "negative": "#FB7185",
+    "warning": "#FBAD26",
+    "neutral": "#9CB1CA",
+    "chartActual": "#06BAB8",
+    "chartForecast": "#65BDF5",
+    "chartBudget": "#FBAD26",
+    "chartOther": "#879BB4"
+  },
+  "typography": {
+    "heading": "Manrope, Inter, system-ui, sans-serif",
+    "body": "Inter, system-ui, sans-serif",
+    "numeric": "tabular-nums"
+  },
+  "spacingPx": [4, 8, 12, 16, 24, 32, 48, 64],
+  "radiusPx": {"small": 6, "card": 12, "pill": 999},
+  "gradient": "linear-gradient(100deg, #FD7419 0%, #FBAD26 25%, #06BAB8 56%, #017BE4 78%, #0652C2 100%)"
+}

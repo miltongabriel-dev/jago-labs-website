@@ -1,0 +1,34 @@
+/* JAGOAxis Human Flow — scoped reference; do not apply to :root or other products.
+ * Derived UI palette requires visual and WCAG AA validation in the target site.
+ * Load Manrope and Inter using the site's existing font strategy, where licensed.
+ */
+.jagoaxis,
+[data-product="jagoaxis"] {
+  --axis-midnight: #041433;
+  --axis-blue: #0652C2;
+  --axis-azure: #017BE4;
+  --axis-teal: #06BAB8;
+  --axis-orange: #FD7419;
+  --axis-gold: #FBAD26;
+  --axis-bg: #041433;
+  --axis-surface: #091D39;
+  --axis-surface-elevated: #102947;
+  --axis-border: #294664;
+  --axis-text: #F5F8FC;
+  --axis-text-secondary: #BDCDE0;
+  --axis-text-muted: #9CB1CA;
+  --axis-link: #66C4F8;
+  --axis-focus: #FBAD26;
+  --axis-positive: #4ADE80;
+  --axis-negative: #FB7185;
+  --axis-warning: #FBAD26;
+  --axis-neutral: #9CB1CA;
+  --axis-chart-actual: #06BAB8;
+  --axis-chart-forecast: #65BDF5;
+  --axis-chart-budget: #FBAD26;
+  --axis-chart-other: #879BB4;
+  --axis-font-heading: Manrope, Inter, system-ui, sans-serif;
+  --axis-font-body: Inter, system-ui, sans-serif;
+  --axis-radius-card: 12px;
+  --axis-gradient: linear-gradient(100deg, #FD7419 0%, #FBAD26 25%, #06BAB8 56%, #017BE4 78%, #0652C2 100%);
+}
