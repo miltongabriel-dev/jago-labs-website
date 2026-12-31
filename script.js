@@ -1,64 +1,77 @@
-const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');
-if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menuButton.setAttribute('aria-expanded','false');nav.classList.remove('open')}))}
-document.getElementById('year').textContent=new Date().getFullYear();
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+document.getElementById('year').textContent = new Date().getFullYear();
 
-document.querySelectorAll('.popup-link').forEach(link=>{
-  link.addEventListener('click',e=>{
-    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+/* Mobile menu */
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+function setMenu(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuButton.focus(); }
+});
+
+/* Curumim and BeeAware open in a phone-sized window */
+document.querySelectorAll('.popup-link').forEach(link => {
+  link.addEventListener('click', e => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const w = 430, h = 860;
+    const left = Math.round((window.screen.availWidth - w) / 2);
+    const top = Math.round((window.screen.availHeight - h) / 2);
+    const popup = window.open(link.href, link.dataset.popupName || '_blank', `width=${w},height=${h},left=${left},top=${top}`);
+    if (!popup) return; // blocked: let the link open normally
     e.preventDefault();
-    const w=430,h=860;
-    const left=Math.round((window.screen.availWidth-w)/2);
-    const top=Math.round((window.screen.availHeight-h)/2);
-    const popup=window.open(link.href,link.dataset.popupName||'_blank',`width=${w},height=${h},left=${left},top=${top}`);
-    if(popup){
-      const enforceSize=()=>{try{popup.resizeTo(w,h);popup.moveTo(left,top);}catch(err){}};
-      enforceSize();
-      setTimeout(enforceSize,400);
-      setTimeout(enforceSize,1200);
-    }
+    const enforceSize = () => { try { popup.resizeTo(w, h); popup.moveTo(left, top); } catch (err) { /* other origin */ } };
+    enforceSize();
+    setTimeout(enforceSize, 400);
+    setTimeout(enforceSize, 1200);
   });
 });
-const contactModal=document.getElementById('contactModal');
-const contactForm=document.getElementById('contactForm');
-let lastFocused=null;
-function openContactModal(e){
-  if(e)e.preventDefault();
-  lastFocused=document.activeElement;
-  contactModal.classList.add('open');
-  contactModal.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-  document.getElementById('contactName').focus();
-}
-function closeContactModal(){
-  contactModal.classList.remove('open');
-  contactModal.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
-  if(lastFocused)lastFocused.focus();
-}
-document.querySelectorAll('[data-open-contact]').forEach(el=>el.addEventListener('click',openContactModal));
-document.getElementById('contactModalClose').addEventListener('click',closeContactModal);
-contactModal.addEventListener('click',e=>{if(e.target===contactModal)closeContactModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&contactModal.classList.contains('open'))closeContactModal()});
-contactForm.addEventListener('submit',e=>{
+
+/* Contact: opens the visitor's email app, nothing is stored or sent from here */
+const contactModal = document.getElementById('contactModal');
+const contactForm = document.getElementById('contactForm');
+document.querySelectorAll('[data-open-contact]').forEach(el => el.addEventListener('click', e => {
   e.preventDefault();
-  const name=contactForm.name.value.trim();
-  const contact=contactForm.contact.value.trim();
-  const message=contactForm.message.value.trim();
-  const subject=encodeURIComponent(`New contact from ${name||'the JAGO Labs site'}`);
-  const body=encodeURIComponent(`Name: ${name}\nContact: ${contact}\n\n${message}`);
-  window.location.href=`mailto:info@jagolabs.tech?subject=${subject}&body=${body}`;
+  contactForm.elements.topic.value = el.dataset.topic || 'other';
+  contactModal.showModal();
+  document.getElementById('contactName').focus();
+}));
+document.getElementById('contactModalClose').addEventListener('click', () => contactModal.close());
+contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.close(); });
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const field = name => contactForm.elements[name].value.trim();
+  const topic = contactForm.elements.topic.selectedOptions[0].textContent;
+  const subject = encodeURIComponent(`${topic} - ${field('name')}`);
+  const body = encodeURIComponent(`Topic: ${topic}\nName: ${field('name')}\nContact: ${field('contact')}\n\n${field('message')}`);
+  window.location.href = `mailto:info@jagolabs.tech?subject=${subject}&body=${body}`;
 });
 
-const sections=[...document.querySelectorAll('main section[id]')];const navLinks=[...document.querySelectorAll('.nav a')];
-const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;const activeHref=visible.target.id==='about'?'#top':`#${visible.target.id}`;navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')===activeHref))},{threshold:[.25,.5,.75]});sections.forEach(section=>observer.observe(section));
-
-const clientTrack=document.getElementById('clientTrack');
-if(clientTrack){
-  const buttons=[...document.querySelectorAll('[data-client-scroll]')];
-  const update=()=>{const max=clientTrack.scrollWidth-clientTrack.clientWidth;buttons.forEach(b=>{b.disabled=b.dataset.clientScroll==='-1'?clientTrack.scrollLeft<=4:clientTrack.scrollLeft>=max-4})};
-  const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  buttons.forEach(b=>b.addEventListener('click',()=>clientTrack.scrollBy({left:Number(b.dataset.clientScroll)*clientTrack.clientWidth*.8,behavior})));
-  clientTrack.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
-  update();
-}
+/* Industry tabs. Without JavaScript every panel is shown. */
+document.querySelectorAll('[data-tabs]').forEach(box => {
+  const tabs = [...box.querySelectorAll('[role=tab]')];
+  const list = box.querySelector('[role=tablist]');
+  const select = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+    });
+    if (focus) tab.focus({ preventScroll: true });
+    list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
+  tabs.forEach(t => t.addEventListener('click', () => select(t)));
+  list.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement), n = tabs.length;
+    const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1 + n, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(tabs[next % n], true);
+  });
+});
