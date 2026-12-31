@@ -4,6 +4,7 @@ export const EMAIL = 'info@jagolabs.tech';
 // Portfolio record. stage: a key of STAGES. Only what is not built yet stays planned.
 export const STAGES = {
   live: { cls: 'live', t: ['Available', 'Disponível', 'Disponible'] },
+  childPsychology: { cls: 'dev', t: ['Client project, child psychology', 'Projeto de cliente, psicologia infantil', 'Proyecto de cliente, psicología infantil'] },
   planning: { cls: '', t: ['In planning', 'Em planejamento', 'En planificación'] },
 };
 
@@ -12,7 +13,7 @@ export const PORTFOLIO = {
   finance: { name: 'JAGO Finance', type: 'Enterprise Platform', pillar: 'finance', industry: 'finance', stage: 'live', page: 'what-we-do.html#finance' },
   curumim: { name: 'Curumim', type: 'Proprietary Product', pillar: 'engineering', industry: 'finance', stage: 'live', page: 'products.html#curumim', url: 'https://curumim.io' },
   beeaware: { name: 'BeeAware', type: 'Proprietary Product', pillar: 'engineering', industry: 'safety', stage: 'live', page: 'products.html#beeaware', url: 'https://beeaware.io' },
-  globiloo: { name: 'Globiloo', type: 'Proprietary Product', pillar: 'interactive', industry: 'education', stage: 'live', page: 'products.html#globiloo' },
+  globiloo: { name: 'Globiloo', type: 'Bespoke Client Solution', pillar: 'interactive', industry: 'education', stage: 'childPsychology', page: 'products.html#globiloo' },
 };
 
 export const TOPICS = {
@@ -125,7 +126,7 @@ export const INDUSTRIES = [
   { id: 'education', img: 'curumim-kids-app-shot.jpg', name: ['Education & Entertainment', 'Educação e Entretenimento', 'Educación y Entretenimiento'],
     lead: ['Make learning something children ask to do again.', 'Fazer da aprendizagem algo que as crianças pedem para repetir.', 'Hacer del aprendizaje algo que los niños piden repetir.'],
     build: ['Educational games and gamified learning', 'Jogos educativos e aprendizagem gamificada', 'Juegos educativos y aprendizaje gamificado'],
-    seen: ['Globiloo and Curumim Kids', 'Globiloo e Curumim Kids', 'Globiloo y Curumim Kids'], link: 'products.html#globiloo' },
+    seen: ['Globiloo, a child psychology client project, and Curumim Kids', 'Globiloo, projeto de cliente de psicologia infantil, e Curumim Kids', 'Globiloo, proyecto de cliente de psicología infantil, y Curumim Kids'], link: 'products.html#globiloo' },
   { id: 'faith', img: 'client-community.jpg', name: ['Faith & Community Organisations', 'Igrejas e Organizações Comunitárias', 'Iglesias y Organizaciones Comunitarias'],
     lead: ['Bring members, events and requests into one place.', 'Reunir membros, eventos e pedidos num só lugar.', 'Reunir miembros, eventos y solicitudes en un solo lugar.'],
     build: ['Member areas, groups, events and administration', 'Área de membros, grupos, eventos e administração', 'Área de miembros, grupos, eventos y administración'],
