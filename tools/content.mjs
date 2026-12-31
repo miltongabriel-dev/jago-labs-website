@@ -10,7 +10,7 @@ export const STAGES = {
 
 export const PORTFOLIO = {
   jago360: { name: 'JAGO360', type: 'Enterprise Platform', pillar: 'enterprise', industry: 'operations', stage: 'live', page: 'jago360.html' },
-  finance: { name: 'JAGO Finance', type: 'Enterprise Platform', pillar: 'finance', industry: 'finance', stage: 'live', page: 'what-we-do.html#finance' },
+  jagoaxis: { name: 'JAGOAxis', type: 'Enterprise Platform', pillar: 'finance', industry: 'finance', stage: 'live', page: 'jagoaxis.html' },
   curumim: { name: 'Curumim', type: 'Proprietary Product', pillar: 'engineering', industry: 'finance', stage: 'live', page: 'products.html#curumim', url: 'https://curumim.io' },
   beeaware: { name: 'BeeAware', type: 'Proprietary Product', pillar: 'engineering', industry: 'safety', stage: 'live', page: 'products.html#beeaware', url: 'https://beeaware.io' },
   globiloo: { name: 'Globiloo', type: 'Bespoke Client Solution', pillar: 'interactive', industry: 'education', stage: 'childPsychology', page: 'products.html#globiloo' },
@@ -18,6 +18,7 @@ export const PORTFOLIO = {
 
 export const TOPICS = {
   jago360: ['JAGO360 for my company', 'JAGO360 para a minha empresa', 'JAGO360 para mi empresa'],
+  jagoaxis: ['JAGOAxis for my company', 'JAGOAxis para a minha empresa', 'JAGOAxis para mi empresa'],
   bespoke: ['Custom solution', 'Solução sob medida', 'Solución a medida'],
   product: ['One of your products', 'Um dos produtos', 'Uno de los productos'],
   ai: ['Artificial intelligence project', 'Projeto de inteligência artificial', 'Proyecto de inteligencia artificial'],
@@ -115,7 +116,7 @@ export const INDUSTRIES = [
   { id: 'finance', wide: 'fin', name: ['Financial Services & Personal Finance', 'Serviços Financeiros e Finanças Pessoais', 'Servicios Financieros y Finanzas Personales'],
     lead: ['Turn numbers into decisions, for a household or for a board.', 'Transformar números em decisões, numa família ou numa diretoria.', 'Convertir números en decisiones, en una familia o en una dirección.'],
     build: ['Executive dashboards, planning tools and personal finance', 'Painéis executivos, ferramentas de planejamento e finanças pessoais', 'Paneles ejecutivos, herramientas de planificación y finanzas personales'],
-    seen: ['JAGO Finance and Curumim', 'JAGO Finance e Curumim', 'JAGO Finance y Curumim'], link: 'what-we-do.html#finance' },
+    seen: ['JAGOAxis and Curumim', 'JAGOAxis e Curumim', 'JAGOAxis y Curumim'], link: 'jagoaxis.html' },
   { id: 'safety', img: 'beeaware-app-shot.jpg', name: ['Community & Public Safety', 'Comunidade e Segurança Pública', 'Comunidad y Seguridad Pública'],
     lead: ['Help neighbours share what is happening, quickly and anonymously.', 'Ajudar vizinhos a avisar o que está acontecendo, rápido e de forma anônima.', 'Ayudar a los vecinos a avisar de lo que ocurre, rápido y de forma anónima.'],
     build: ['Incident reporting, live maps and prevention', 'Registro de incidentes, mapas ao vivo e prevenção', 'Registro de incidentes, mapas en vivo y prevención'],
@@ -150,5 +151,21 @@ export const ROADMAP = [
   [['Proposals and logistics', 'Propostas e logística', 'Propuestas y logística'], ['From quote to delivery in the same flow.', 'Do orçamento à entrega no mesmo fluxo.', 'Del presupuesto a la entrega en el mismo flujo.']],
   [['Revenue by contract', 'Receita por contrato', 'Ingresos por contrato'], ['What each rental brings in.', 'Quanto cada locação gera.', 'Cuánto genera cada alquiler.']],
   [['Profitability by asset', 'Rentabilidade por ativo', 'Rentabilidad por activo'], ['Revenue, cost and depreciation side by side.', 'Receita, custo e depreciação lado a lado.', 'Ingresos, coste y depreciación lado a lado.']],
-  [['Finance platform integration', 'Integração com a plataforma financeira', 'Integración con la plataforma financiera'], ['Operational data feeding budgets and forecasts.', 'Dados da operação alimentando orçamento e projeções.', 'Datos de la operación alimentando presupuestos y proyecciones.']],
+  [['Integration with JAGOAxis', 'Integração com o JAGOAxis', 'Integración con JAGOAxis'], ['Operational data feeding budgets and forecasts.', 'Dados da operação alimentando orçamento e projeções.', 'Datos de la operación alimentando presupuestos y proyecciones.']],
+];
+
+// JAGOAxis: move an item from AXIS_PLANNED to AXIS_BUILT only when it is built.
+export const AXIS_BUILT = [
+  [['P&L analysis', 'Análise de P&L (DRE)', 'Análisis de P&L'], ['Revenue, costs, EBITDA and net result, month by month.', 'Receita, custos, EBITDA e resultado líquido, mês a mês.', 'Ingresos, costes, EBITDA y resultado neto, mes a mes.']],
+  [['Budget against actuals', 'Orçado contra realizado', 'Presupuesto contra real'], ['See the variance and what caused it, not only the total.', 'Ver a variação e a causa dela, não apenas o total.', 'Ver la desviación y su causa, no solo el total.']],
+  [['Forecasting', 'Forecast', 'Proyecciones'], ['Actual months and projected months in the same view of the year.', 'Meses realizados e meses projetados na mesma visão do ano.', 'Meses reales y meses proyectados en la misma vista del año.']],
+  [['Revenue and cost intelligence', 'Inteligência de receitas e custos', 'Inteligencia de ingresos y costes'], ['Break both down by category and by month.', 'Detalhar os dois por categoria e por mês.', 'Desglosar ambos por categoría y por mes.']],
+  [['Cash flow', 'Fluxo de caixa', 'Flujo de caja'], ['What comes in, what goes out and what is left.', 'O que entra, o que sai e o que sobra.', 'Lo que entra, lo que sale y lo que queda.']],
+  [['Executive reporting', 'Relatórios executivos', 'Informes ejecutivos'], ['One overview for the monthly results meeting.', 'Uma visão geral para a reunião mensal de resultados.', 'Una visión general para la reunión mensual de resultados.']],
+];
+export const AXIS_PLANNED = [
+  [['Scenario modelling', 'Modelagem de cenários', 'Modelado de escenarios'], ['Compare the effect of a decision before taking it.', 'Comparar o efeito de uma decisão antes de tomá-la.', 'Comparar el efecto de una decisión antes de tomarla.']],
+  [['Profitability by asset and contract', 'Rentabilidade por ativo e contrato', 'Rentabilidad por activo y contrato'], ['Margin and payback for each piece of equipment.', 'Margem e payback de cada equipamento.', 'Margen y retorno de cada equipo.']],
+  [['Assets and depreciation', 'Ativos e depreciação', 'Activos y depreciación'], ['Purchase value, accumulated depreciation and net book value.', 'Valor de aquisição, depreciação acumulada e valor líquido.', 'Valor de compra, depreciación acumulada y valor neto.']],
+  [['Integration with JAGO360', 'Integração com o JAGO360', 'Integración con JAGO360'], ['Operational data feeding the financial plan.', 'Dados da operação alimentando o plano financeiro.', 'Datos de la operación alimentando el plan financiero.']],
 ];
