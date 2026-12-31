@@ -22,7 +22,7 @@ Generated: the `.html` pages, `i18n-site.js`, `sitemap.xml`.
 ## Pages
 - `index.html`, `what-we-do.html`, `jago360.html`, `products.html`, `industries.html`, `client-portal.html`
 - `about.html`, `impact.html`, `whats-next.html` (footer link only)
-- `globiloo/index.html`: Globiloo's privacy policy, the URL given to Google Play and the App Store. Keep it live and in
+- `globiloo/index.html` (not linked from the site, Globiloo is a client project): Globiloo's privacy policy, the URL given to Google Play and the App Store. Keep it live and in
   step with the policy inside the game
 
 ## Content rules
